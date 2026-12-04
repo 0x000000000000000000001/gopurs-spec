@@ -66,7 +66,7 @@ test("fresh integration uses the caller's tools and leaves its template untouche
   assert.match(result.stdout, /\[integration\] end runtime elapsedMs=.* success outputChars=/);
   assert.deepEqual(readdirSync(f.template), ["spago.yaml"]);
   assert.equal(readFileSync(join(f.template, "spago.yaml"), "utf8"), config);
-  assert.deepEqual(readFileSync(f.calls, "utf8").trim().split("\n"), ["spago", "gopurs", "go", "go", "go"]);
+  assert.deepEqual(readFileSync(f.calls, "utf8").trim().split("\n"), ["spago", "gopurs", "go", "go"]);
   assert.deepEqual(readdirSync(f.temporary), []);
 });
 

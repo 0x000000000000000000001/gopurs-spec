@@ -77,8 +77,6 @@ prepareEnvironment { debug } =
             Right _ -> pure (thisDir // "gopurs/bin/gopurs")
             Left _ -> pure (thisDir // "bin/gopurs")
         _out1 <- run "prepare:gopurs" dir gopursPath ["--main", "Test.Main"]
-        void $ run "prepare:go-mod-reset" (dir // "output") "rm" [ "-f", "go.mod" ]
-        _out2 <- run "prepare:go-mod-init" (dir // "output") "go" [ "mod", "init", "gopurs/output" ]
         _out3 <- run "prepare:go-mod-tidy" (dir // "output") "go" [ "mod", "tidy" ]
         _out4 <- run "prepare:go-build" (dir // "output") "go" [ "build", "-o", "go_test_app", "./main" ]
         -- Failing spec cases intentionally exit 1; their output is checked below.

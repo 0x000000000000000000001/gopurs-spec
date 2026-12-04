@@ -41,8 +41,6 @@ echo "=== Generating Go code with gopurs ==="
 echo "=== Compiling and running Go test binary ==="
 if [ -d "output/main" ]; then
     cd output
-    rm -f go.mod
-    go mod init gopurs/output > /dev/null 2>&1
     go mod tidy > /dev/null 2>&1
     go build -o go_test_app ./main
     cd ..
